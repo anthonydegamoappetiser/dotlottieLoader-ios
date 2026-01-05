@@ -71,6 +71,7 @@ public class DotLottieLoader {
             do {
                 try FileManager.default.createDirectory(at: DotLottieUtils.downloadsDirectoryURL, withIntermediateDirectories: true, attributes: nil)
                 let downloadUrl = DotLottieUtils.downloadsDirectoryURL(for: url)
+                try FileManager.default.createDirectory(at: downloadUrl.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: nil)
                 try data.write(to: downloadUrl)
                 
                 DotLottieUtils.log("Downloaded file, trying to read")
